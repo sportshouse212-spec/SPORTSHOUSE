@@ -1,140 +1,107 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>স্পট হাউস - অর্ডার পেমেন্ট</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f4f6f9; color: #111827; padding: 16px; }
-    .card {
-      max-width: 440px; margin: 24px auto; background: #fff;
-      border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-    }
-    .header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .header img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 1px solid #e5e7eb; }
-    .title { font-size: 18px; font-weight: 700; margin: 0; }
-    .subtitle { font-size: 13px; color: #6b7280; margin: 2px 0 0; }
-    .notice {
-      background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
-      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 16px;
-    }
-    .methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .method-btn {
-      border: 2px solid #e5e7eb; background: #fff; border-radius: 12px;
-      padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: 0.15s ease;
-    }
-    .method-btn.active[data-method="bkash"] { border-color: #e2136e; background: #fdf2f8; color: #e2136e; }
-    .method-btn.active[data-method="nagad"] { border-color: #f97316; background: #fff7ed; color: #c2410c; }
-    .box {
-      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px;
-    }
-    .label { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
-    .number-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .number { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
-    .copy-btn {
-      border: none; background: #111827; color: #fff; padding: 8px 14px;
-      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px;
-    }
-    .copy-btn.copied { background: #16a34a; }
-    .meta { margin-top: 10px; font-size: 13px; color: #374151; line-height: 1.5; }
-    .status { margin-top: 10px; font-size: 13px; font-weight: 600; color: #16a34a; min-height: 18px; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="header">
-      <img src="7569.jpg" alt="স্পট হাউস লোগো" />
+<div id="spot-payment-box" style="max-width:440px;margin:16px auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;font-family:system-ui,sans-serif;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="7569.jpg" alt="Logo" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">
       <div>
-        <h1 class="title">স্পট হাউস</h1>
-        <p class="subtitle">অনলাইন পেমেন্ট • ক্যাশ অন ডেলিভারি নেই</p>
+        <div style="font-weight:700;font-size:15px;">স্পট হাউস</div>
+        <div style="font-size:12px;color:#6b7280;">১৫০ টাকা অ্যাডভান্স ডেলিভারি চার্জ</div>
       </div>
     </div>
-
-    <div class="notice">
-      অর্ডার কনফার্ম করতে <strong>১৫০ টাকা অ্যাডভান্স ডেলিভারি চার্জ</strong> পাঠান।
-    </div>
-
-    <div class="methods">
-      <button type="button" class="method-btn active" data-method="bkash" onclick="selectMethod('bkash')">
-        বিকাশ
-      </button>
-      <button type="button" class="method-btn" data-method="nagad" onclick="selectMethod('nagad')">
-        নগদ
-      </button>
-    </div>
-
-    <div class="box">
-      <div class="label" id="methodLabel">বিকাশ পার্সোনাল নম্বর</div>
-      <div class="number-row">
-        <span class="number" id="paymentNumber">01918099690</span>
-        <button type="button" class="copy-btn" id="copyBtn" onclick="copyNumber()">কপি করুন</button>
-      </div>
-      <div class="meta" id="methodNote">
-        <strong>Send Money</strong> অপশন ব্যবহার করে ১৫০ টাকা পাঠিয়ে ট্রানজেকশন আইডি বা স্ক্রিনশট WhatsApp-এ দিন।
-      </div>
-      <div class="status" id="statusMsg"></div>
-    </div>
+    <button type="button" id="toggleEditBtn" onclick="toggleNumberEditor()" style="padding:6px 10px;border-radius:8px;border:1px solid #d1d5db;background:#f9fafb;font-size:12px;font-weight:600;cursor:pointer;">
+      নম্বর বদলান
+    </button>
   </div>
 
-  <script>
-    const paymentData = {
-      bkash: {
-        label: 'বিকাশ পার্সোনাল নম্বর',
-        number: '01918099690',
-        note: '<strong>Send Money</strong> অপশন ব্যবহার করে ১৫০ টাকা পাঠিয়ে ট্রানজেকশন আইডি বা স্ক্রিনশট WhatsApp-এ দিন।'
-      },
-      nagad: {
-        label: 'নগদ পার্সোনাল নম্বর',
-        number: '01918099690',
-        note: '<strong>Send Money</strong> অপশন ব্যবহার করে ১৫০ টাকা পাঠিয়ে ট্রানজেকশন আইডি বা স্ক্রিনশট WhatsApp-এ দিন।'
-      }
-    };
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+    <button type="button" id="btnBkash" onclick="setPaymentMethod('bkash')" style="padding:10px;border-radius:10px;border:2px solid #e2136e;background:#fdf2f8;color:#e2136e;font-weight:700;cursor:pointer;">বিকাশ</button>
+    <button type="button" id="btnNagad" onclick="setPaymentMethod('nagad')" style="padding:10px;border-radius:10px;border:2px solid #e5e7eb;background:#fff;color:#111827;font-weight:700;cursor:pointer;">নগদ</button>
+  </div>
 
-    let currentMethod = 'bkash';
+  <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px;">
+    <div id="activeLabel" style="font-size:12px;color:#6b7280;margin-bottom:4px;">বিকাশ পার্সোনাল নম্বর</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <span id="activeNumber" style="font-size:19px;font-weight:800;">01918099690</span>
+      <button type="button" id="copyActiveBtn" onclick="copyActiveNumber()" style="padding:7px 12px;border:none;border-radius:8px;background:#111827;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">কপি</button>
+    </div>
+    <div id="copyFeedback" style="font-size:12px;color:#16a34a;margin-top:6px;min-height:16px;"></div>
+  </div>
 
-    function selectMethod(method) {
-      currentMethod = method;
-      document.querySelectorAll('.method-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.method === method);
-      });
+  <div id="numberEditor" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #d1d5db;">
+    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">বিকাশ নম্বর</label>
+    <input type="text" id="inputBkash" style="width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:8px;">
 
-      const info = paymentData[method];
-      document.getElementById('methodLabel').textContent = info.label;
-      document.getElementById('paymentNumber').textContent = info.number;
-      document.getElementById('methodNote').innerHTML = info.note;
-      document.getElementById('statusMsg').textContent = '';
+    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">নগদ নম্বর</label>
+    <input type="text" id="inputNagad" style="width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px;">
 
-      const copyBtn = document.getElementById('copyBtn');
-      copyBtn.textContent = 'কপি করুন';
-      copyBtn.classList.remove('copied');
+    <button type="button" onclick="savePaymentNumbers()" style="width:100%;padding:9px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">সেভ করুন</button>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_NUMBERS = { bkash: '01918099690', nagad: '01918099690' };
+  let numbers = JSON.parse(localStorage.getItem('spot_house_numbers') || 'null') || { ...DEFAULT_NUMBERS };
+  let activeMethod = 'bkash';
+
+  function renderPaymentBox() {
+    const btnBkash = document.getElementById('btnBkash');
+    const btnNagad = document.getElementById('btnNagad');
+
+    if (activeMethod === 'bkash') {
+      btnBkash.style.borderColor = '#e2136e';
+      btnBkash.style.background = '#fdf2f8';
+      btnBkash.style.color = '#e2136e';
+      btnNagad.style.borderColor = '#e5e7eb';
+      btnNagad.style.background = '#fff';
+      btnNagad.style.color = '#111827';
+      document.getElementById('activeLabel').textContent = 'বিকাশ পার্সোনাল নম্বর';
+    } else {
+      btnNagad.style.borderColor = '#f97316';
+      btnNagad.style.background = '#fff7ed';
+      btnNagad.style.color = '#c2410c';
+      btnBkash.style.borderColor = '#e5e7eb';
+      btnBkash.style.background = '#fff';
+      btnBkash.style.color = '#111827';
+      document.getElementById('activeLabel').textContent = 'নগদ পার্সোনাল নম্বর';
     }
 
-    async function copyNumber() {
-      const number = paymentData[currentMethod].number;
-      const copyBtn = document.getElementById('copyBtn');
-      const statusMsg = document.getElementById('statusMsg');
+    document.getElementById('activeNumber').textContent = numbers[activeMethod];
+    document.getElementById('inputBkash').value = numbers.bkash;
+    document.getElementById('inputNagad').value = numbers.nagad;
+  }
 
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(number);
-        } else {
-          const tempInput = document.createElement('input');
-          tempInput.value = number;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-        }
-        copyBtn.textContent = 'কপি হয়েছে';
-        copyBtn.classList.add('copied');
-        statusMsg.textContent = `${number} কপি করা হয়েছে।`;
-      } catch (err) {
-        statusMsg.textContent = 'কপি করা যায়নি, নম্বরটি চেপে ধরে কপি করুন।';
-      }
+  function setPaymentMethod(method) {
+    activeMethod = method;
+    document.getElementById('copyFeedback').textContent = '';
+    renderPaymentBox();
+  }
+
+  function toggleNumberEditor() {
+    const editor = document.getElementById('numberEditor');
+    editor.style.display = editor.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function savePaymentNumbers() {
+    const b = document.getElementById('inputBkash').value.trim();
+    const n = document.getElementById('inputNagad').value.trim();
+    if (b) numbers.bkash = b;
+    if (n) numbers.nagad = n;
+    localStorage.setItem('spot_house_numbers', JSON.stringify(numbers));
+    document.getElementById('numberEditor').style.display = 'none';
+    document.getElementById('copyFeedback').textContent = 'নম্বর আপডেট হয়েছে।';
+    renderPaymentBox();
+  }
+
+  async function copyActiveNumber() {
+    const num = numbers[activeMethod];
+    const feedback = document.getElementById('copyFeedback');
+    try {
+      await navigator.clipboard.writeText(num);
+      feedback.textContent = num + ' কপি হয়েছে।';
+    } catch (e) {
+      feedback.textContent = 'কপি হয়নি, নম্বর চেপে ধরে কপি করুন।';
     }
-  </script>
-</body>
-</html>
+  }
+
+  renderPaymentBox();
+      </script>
+      
