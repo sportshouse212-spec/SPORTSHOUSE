@@ -50,13 +50,14 @@
       gap: 11px;
     }
     .logo-img {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      object-fit: contain;
+      padding: 2px;
       border: 2px solid var(--gold);
       box-shadow: 0 0 14px var(--red-glow);
-      background: var(--card-2);
+      background: #050505;
       flex-shrink: 0;
     }
     .brand-title {
@@ -99,11 +100,23 @@
       box-shadow: 0 12px 28px rgba(255, 46, 54, 0.25);
       background: #050505;
     }
+    .banner-logo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(255,46,54,0.16), #050505 72%);
+      padding: 8px;
+      cursor: zoom-in;
+    }
     .banner-logo {
       width: 100%;
-      max-height: 250px;
-      object-fit: cover;
+      height: 100%;
+      object-fit: contain;
       display: block;
+      border-radius: 12px;
     }
     .banner-caption {
       padding: 12px 14px;
@@ -342,6 +355,45 @@
       font-size: 0.88rem;
       color: var(--silver);
     }
+
+    /* Logo Zoom Modal */
+    .logo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+    .logo-modal.show {
+      display: flex;
+    }
+    .logo-modal-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      text-align: center;
+    }
+    .logo-modal img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: #050505;
+    }
+    .logo-close {
+      margin-top: 10px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -350,6 +402,13 @@
       <div class="spinner-ring"></div>
       <div class="loading-title" id="loadingTitle">অর্ডার তৈরি হচ্ছে...</div>
       <div class="loading-sub" id="loadingSub">অনুগ্রহ করে অপেক্ষা করুন, WhatsApp-এ নিয়ে যাওয়া হচ্ছে</div>
+    </div>
+  </div>
+
+  <div class="logo-modal" id="logoModal" onclick="closeLogoModal()">
+    <div class="logo-modal-inner" onclick="event.stopPropagation()">
+      <img id="modalLogoImg" src="7569.jpg" alt="Speed Zone BD Logo Full View" />
+      <div><button type="button" class="logo-close" onclick="closeLogoModal()">বন্ধ করুন</button></div>
     </div>
   </div>
 
@@ -367,7 +426,9 @@
 
     <div class="card">
       <div class="banner-box">
-        <img id="bannerLogo" class="banner-logo" src="7569.jpg" alt="Speed Zone BD Banner" />
+        <div class="banner-logo-wrap" onclick="openLogoModal()" title="বড় করে দেখতে ট্যাপ করুন">
+          <img id="bannerLogo" class="banner-logo" src="7569.jpg" alt="Speed Zone BD Banner" />
+        </div>
         <div class="banner-caption">
           <h1>অর্ডার কনফার্মেশন ফর্ম</h1>
           <span class="verified-pill">★ Official Store</span>
@@ -484,6 +545,14 @@
 
     document.getElementById("topLogo").src = LOGO_SRC;
     document.getElementById("bannerLogo").src = LOGO_SRC;
+    document.getElementById("modalLogoImg").src = LOGO_SRC;
+
+    function openLogoModal() {
+      document.getElementById("logoModal").classList.add("show");
+    }
+    function closeLogoModal() {
+      document.getElementById("logoModal").classList.remove("show");
+    }
 
     const sizeSelect = document.getElementById("shoeSize");
     for (let s = 34; s <= 48; s++) {
@@ -579,18 +648,4 @@
           document.getElementById("statusNote").textContent = "WhatsApp খোলা হয়েছে (টেক্সট কপিও রাখা আছে)।";
           window.open(url, "_blank");
         } else {
-          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-          const sep = isIOS ? "&" : "?";
-          const smsUrl = "sms:" + SMS_NUMBER + sep + "body=" + encodeURIComponent(msg);
-          document.getElementById("statusNote").textContent = "SMS অ্যাপ খোলা হয়েছে (টেক্সট কপিও রাখা আছে)।";
-          window.location.href = smsUrl;
-        }
-
-        overlay.classList.remove("show");
-        isRedirecting = false;
-        setButtonsDisabled(false);
-      }, REDIRECT_DELAY_MS);
-    }
-  </script>
-</body>
-</html>
+          const isIOS = /iPad|iPhone|iP
