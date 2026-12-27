@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অর্ডার কনফার্ম | স্পিড জোন বিডি</title>
+  <style>
+    :root {
+      --bg: #080508;
+      --card: #150c12;
+      --card-2: #0d070b;
+      --red: #ff2e36;
+      --gold: #fbbf24;
+      --silver: #e2e8f0;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.14);
+      --gold-border: rgba(251, 191, 36, 0.42);
+      --red-glow: rgba(255, 46, 54, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 46, 54, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 18px 14px 52px;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, rgba(255,46,54,0.18), rgba(21,12,18,0.95));
+      border: 1px solid var(--gold-border);
+      padding: 10px 14px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .logo-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      object-fit: contain;
+      padding: 2px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 14px var(--red-glow);
+      background: #050505;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+    .brand-tag {
+      font-size: 0.76rem;
+      color: var(--silver);
+    }
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--card-2);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,46,54,0.08), rgba(13,7,11,0.96) 28%), var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+
+    .banner-box {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(255, 46, 54, 0.25);
+      background: #050505;
+    }
+    .banner-logo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(255,46,54,0.16), #050505 72%);
+      padding: 8px;
+      cursor: zoom-in;
+    }
+    .banner-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 12px;
+    }
+    .banner-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 8px;
+    }
+    .banner-fallback.show { display: flex; }
+    .banner-fallback strong {
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .banner-fallback span {
+      font-size: 0.88rem;
+      color: var(--silver);
+    }
+    .banner-caption {
+      padding: 12px 14px;
+      background: linear-gradient(90deg, #7f1d1d, #1f0a10 55%, #78350f);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .banner-caption h1 {
+      font-size: 1.22rem;
+      color: #fff;
+      font-weight: 900;
+    }
+    .verified-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #111827;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .sub {
+      color: var(--silver);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .trust-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .notice {
+      background: linear-gradient(135deg, rgba(255,46,54,0.18), rgba(251,191,36,0.12));
+      border: 1px solid rgba(255, 46, 54, 0.55);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 0.91rem;
+      margin-bottom: 18px;
+    }
+    .notice strong { color: var(--gold); }
+
+    .pay-box {
+      background: linear-gradient(145deg, rgba(255,46,54,0.14), rgba(15,23,42,0.92));
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 18px;
+    }
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff2e36, #f59e0b);
+      color: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(255,46,54,0.35);
+    }
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pay-num {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+    .copy-btn {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #111827;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pay-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.18);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .trx-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(255, 46, 54, 0.14));
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .trx-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #111827;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .trx-help {
+      font-size: 0.84rem;
+      color: var(--silver);
+      margin-top: 6px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 480px) {
+      .two-col { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--silver);
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251,191,36,0.16);
+    }
+    textarea { min-height: 78px; resize: vertical; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .wa-btn, .sms-btn {
+      width: 100%;
+      font-weight: 900;
+      font-size: 0.96rem;
+      padding: 13px 12px;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+    .wa-btn {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(34,197,94,0.28);
+    }
+    .sms-btn {
+      background: linear-gradient(135deg, #dc2626, #f59e0b);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(220,38,38,0.32);
+    }
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--gold);
+      min-height: 20px;
+      font-weight: 700;
+    }
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 18px;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 6, 0.82);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .loading-overlay.show { display: flex; }
+    .loading-card {
+      width: 100%;
+      max-width: 320px;
+      background: linear-gradient(160deg, rgba(255,46,54,0.22), #150c12 55%);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .spinner-ring {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 5px solid rgba(251, 191, 36, 0.2);
+      border-top-color: var(--gold);
+      border-right-color: var(--red);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .loading-sub { font-size: 0.88rem; color: var(--silver); }
+
+    .logo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+    .logo-modal.show { display: flex; }
+    .logo-modal-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      text-align: center;
+    }
+    .logo-modal img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: #050505;
+    }
+    .logo-close {
+      margin-top: 10px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loadingOverlay" aria-live="polite">
+    <div class="loading-card">
+      <div class="spinner-ring"></div>
+      <div class="loading-title" id="loadingTitle">অর্ডার তৈরি হচ্ছে...</div>
+      <div class="loading-sub" id="loadingSub">অনুগ্রহ করে অপেক্ষা করুন, WhatsApp-এ নিয়ে যাওয়া হচ্ছে</div>
+    </div>
+  </div>
+
+  <div class="logo-modal" id="logoModal" onclick="closeLogoModal()">
+    <div class="logo-modal-inner" onclick="event.stopPropagation()">
+      <img id="modalLogoImg" src="7569.jpg" alt="Speed Zone BD Logo Full View" />
+      <div><button type="button" class="logo-close" onclick="closeLogoModal()">বন্ধ করুন</button></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="brand-bar">
+      <div class="brand-left">
+        <img id="topLogo" class="logo-img" src="7569.jpg" alt="Speed Zone BD Logo" />
+        <div>
+          <div class="brand-title">স্পিড জোন বিডি</div>
+          <div class="brand-tag">Speed Zone BD • Official Store</div>
+        </div>
+      </div>
+      <a class="back-link" href="index.html">ক্যাটালগে ফিরুন</a>
+    </div>
+
+    <div class="card">
+      <div class="banner-box">
+        <div class="banner-logo-wrap" onclick="openLogoModal()" title="বড় করে দেখতে ট্যাপ করুন">
+          <img id="bannerLogo" class="banner-logo" src="7569.jpg" alt="Speed Zone BD Banner" />
+          <div class="banner-fallback" id="bannerFallback">
+            <strong>SPEED ZONE BD</strong>
+            <span>Football Boots &amp; All Football Accessories</span>
+            <span>GitHub-এ order.html-এর পাশে 7569.jpg আপলোড করুন</span>
+          </div>
+        </div>
+        <div class="banner-caption">
+          <h1>অর্ডার কনফার্মেশন ফর্ম</h1>
+          <span class="verified-pill">★ Official Store</span>
+        </div>
+      </div>
+
+      <p class="sub">প্রিয় গ্রাহক, অর্ডার কনফার্ম করার জন্য নিচের তথ্যগুলো সঠিক ভাবে পূরণ করুন।</p>
+
+      <div class="trust-strip">
+        <div class="trust-item">⚽ Quality Boots</div>
+        <div class="trust-item">🚚 BD Delivery</div>
+        <div class="trust-item">🔒 Verified Pay</div>
+      </div>
+
+      <div class="notice">
+        <strong>গুরুত্বপূর্ণ:</strong> ক্যাশ অন ডেলিভারি এভেলেবেল নেই। অর্ডার কনফার্ম করতে <strong>১৫০ টাকা অ্যাডভান্স ডেলিভারি চার্জ</strong> অনলাইনে পাঠিয়ে বিস্তারিত <strong>TrxID</strong> এখানে প্রদান করতে হবে। আপনার দেওয়া তথ্য যেন সঠিক হয়।
+      </div>
+
+      <div class="pay-box">
+        <div class="pay-tabs">
+          <button type="button" class="tab-btn active" id="tabBkash" onclick="selectMethod('bKash')">বিকাশ (Personal)</button>
+          <button type="button" class="tab-btn" id="tabNagad" onclick="selectMethod('Nagad')">নগদ (Personal)</button>
+        </div>
+        <div style="font-size:0.88rem; color:var(--silver); margin-bottom:4px;">
+          অফিশিয়াল পার্সোনাল নাম্বার — <strong id="selectedMethodLabel">বিকাশ</strong>
+        </div>
+        <div class="pay-row">
+          <div class="pay-num" id="payNumber">+8801804531782</div>
+          <button type="button" class="copy-btn" onclick="copyNumber()">নম্বর কপি করুন</button>
+        </div>
+        <div class="pay-note">
+          ১৫০ টাকা পেমেন্ট সম্পন্ন হওয়ার পর বিস্তারিত TrxID অথবা যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ ৩ ডিজিট নিচে প্রদান করুন।
+        </div>
+      </div>
+
+      <form id="orderForm">
+        <div class="field">
+          <label for="customerName">✔️ নাম *</label>
+          <input type="text" id="customerName" placeholder="সম্পূর্ণ নাম লিখুন" required />
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="district">✔️ জেলা *</label>
+            <input type="text" id="district" placeholder="যেমন: যশোর / হবিগঞ্জ" required />
+          </div>
+
+          <div class="field">
+            <label for="thana">✔️ থানা *</label>
+            <input type="text" id="thana" placeholder="যেমন: অভয়নগর / বাহুবল" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">✔️ ঠিকানা *</label>
+          <textarea id="address" placeholder="গ্রাম / বাজার / বাড়ি / রোড লিখুন" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="customerPhone">✔️ ফোন নাম্বার *</label>
+          <input type="tel" id="customerPhone" placeholder="01XXXXXXXXX" required />
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="shoeSize">✔️ বুট এর সাইজ *</label>
+            <select id="shoeSize" required>
+              <option value="">সাইজ সিলেক্ট করুন</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quantity">✔️ কত পিস নিবেন *</label>
+            <input type="number" id="quantity" min="1" value="1" required />
+          </div>
+        </div>
+
+        <div class="trx-card">
+          <span class="trx-badge">💳 ১৫০ টাকা পেমেন্ট ভেরিফিকেশন</span>
+          <div class="field" style="margin-bottom: 4px;">
+            <label for="trxId">✔️ বিস্তারিত TrxID প্রদান করুন *</label>
+            <input type="text" id="trxId" placeholder="যেমন: 9A8B7C6D5E (বা প্রেরক নম্বরের শেষ ৩ ডিজিট)" required />
+          </div>
+          <div class="trx-help">
+            ১৫০ টাকা পেমেন্ট করে বিস্তারিত TrxID এখানে প্রদান করতে হবে—তাহলেই অর্ডার দ্রুত কনফার্ম হবে।
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="wa-btn" id="waBtn" onclick="sendOrder('whatsapp')">WhatsApp-এ পাঠান</button>
+          <button type="button" class="sms-btn" id="smsBtn" onclick="sendOrder('sms')">সিমের SMS-এ পাঠান</button>
+        </div>
+        <div class="status-note" id="statusNote"></div>
+      </form>
+    </div>
+
+    <div class="foot">
+      স্পিড জোন বিডি (Speed Zone BD) • Play Better Live Better | SMS / WhatsApp: 01918099690
+    </div>
+  </div>
+
+  <script>
+    const LOGO_SRC = "7569.jpg";
+    const WHATSAPP_NUMBER = "8801918099690";
+    const SMS_NUMBER = "+8801918099690";
+    const REDIRECT_DELAY_MS = 1150;
+
+    const PAYMENT_NUMBERS = {
+      bKash: "+8801804531782",
+      Nagad: "+8801918099690"
+    };
+
+    const PAYMENT_LABELS = {
+      bKash: "বিকাশ",
+      Nagad: "নগদ"
+    };
+
+    let currentMethod = "bKash";
+    let isRedirecting = false;
+    let logoLoaded = false;
+
+    const topLogo = document.getElementById("topLogo");
+    const bannerLogo = document.getElementById("bannerLogo");
+    const modalLogoImg = document.getElementById("modalLogoImg");
+    const bannerFallback = document.getElementById("bannerFallback");
+
+    function handleLogoError() {
+      logoLoaded = false;
+      topLogo.style.display = "none";
+      bannerLogo.style.display = "none";
+      bannerFallback.classList.add("show");
+    }
+
+    function handleLogoLoad() {
+      logoLoaded = true;
+      topLogo.style.display = "block";
+      bannerLogo.style.display = "block";
+      bannerFallback.classList.remove("show");
+    }
+
+    topLogo.addEventListener("error", handleLogoError);
+    bannerLogo.addEventListener("error", handleLogoError);
+    topLogo.addEventListener("load", handleLogoLoad);
+    bannerLogo.addEventListener("load", handleLogoLoad);
+
+    topLogo.src = LOGO_SRC;
+    bannerLogo.src = LOGO_SRC;
+    modalLogoImg.src = LOGO_SRC;
+
+    function openLogoModal() {
+      if (!logoLoaded) return;
+      document.getElementById("logoModal").classList.add("show");
+    }
+    function closeLogoModal() {
+      document.getElementById("logoModal").classList.remove("show");
+    }
+
+    const sizeSelect = document.getElementById("shoeSize");
+    for (let s = 34; s <= 48; s++) {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = "সাইজ " + s;
+      sizeSelect.appendChild(opt);
+    }
+
+    function selectMethod(method) {
+      currentMethod = method === "Nagad" ? "Nagad" : "bKash";
+      document.getElementById("selectedMethodLabel").textContent = PAYMENT_LABELS[currentMethod];
+      document.getElementById("payNumber").textContent = PAYMENT_NUMBERS[currentMethod];
+
+      document.getElementById("tabBkash").classList.toggle("active", currentMethod === "bKash");
+      document.getElementById("tabNagad").classList.toggle("active", currentMethod === "Nagad");
+    }
+
+    function copyNumber() {
+      const num = document.getElementById("payNumber").innerText.trim();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(num).then(() => {
+          document.getElementById("statusNote").textContent = "পেমেন্ট নম্বর কপি হয়েছে: " + num;
+        }).catch(() => {
+          document.getElementById("statusNote").textContent = "নম্বর: " + num;
+        });
+      }
+    }
+
+    function buildMessage() {
+      const form = document.getElementById("orderForm");
+      if (!form.reportValidity()) return null;
+
+      const name = document.getElementById("customerName").value.trim();
+      const district = document.getElementById("district").value.trim();
+      const thana = document.getElementById("thana").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const size = document.getElementById("shoeSize").value;
+      const qty = document.getElementById("quantity").value.trim();
+      const paidTo = PAYMENT_NUMBERS[currentMethod] || "";
+      const methodLabel = PAYMENT_LABELS[currentMethod] || currentMethod;
+      const trxId = document.getElementById("trxId").value.trim();
+
+      return "প্রিয় গ্রাহক,
+" +
+             "📝 স্পিড জোন বিডি - অর্ডার কনফার্মেশন
+" +
+             "✔️ নাম: " + name + "
+" +
+             "✔️ জেলা: " + district + "
+" +
+             "✔️ থানা: " + thana + "
+" +
+             "✔️ ঠিকানা: " + address + "
+" +
+             "✔️ ফোন নাম্বার: " + phone + "
+" +
+             "✔️ বুট এর সাইজ: " + size + "
+" +
+             "✔️ কত পিস নিবেন: " + qty + "
+" +
+             "পেমেন্ট: " + methodLabel + " (" + paidTo + ")
+" +
+             "অ্যাডভান্স পেমেন্ট: ১৫০ টাকা
+" +
+             "বিস্তারিত TrxID: " + trxId + "
+" +
+             "⚠️ আপনার দেওয়া তথ্য যেন সঠিক হয়।";
+    }
+
+    function setButtonsDisabled(disabled) {
+      document.getElementById("waBtn").disabled = disabled;
+      document.getElementById("smsBtn").disabled = disabled;
+    }
+
+    function sendOrder(channel) {
+      if (isRedirecting) return;
+      const msg = buildMessage();
+      if (!msg) return;
+
+      isRedirecting = true;
+      setButtonsDisabled(true);
+
+      const overlay = document.getElementById("loadingOverlay");
+      const titleEl = document.getElementById("loadingTitle");
+      const subEl = document.getElementById("loadingSub");
+
+      if (channel === "whatsapp") {
+        titleEl.textContent = "WhatsApp-এ পাঠানো হচ্ছে...";
+        subEl.textContent = "অর্ডার মেসেজ রেডি হচ্ছে, একটু অপেক্ষা করুন";
+      } else {
+        titleEl.textContent = "SMS অ্যাপ খোলা হচ্ছে...";
+        subEl.textContent = "অর্ডার মেসেজ কপি হচ্ছে, একটু অপেক্ষা করুন";
+      }
+      overlay.classList.add("show");
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+
+      setTimeout(() => {
+        if (channel === "whatsapp") {
+          const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+          document.getElementById("statusNote").textContent = "WhatsApp খোলা হয়েছে (টেক্সট কপিও রাখা আছে)।";
+          window.open(url, "_blank");
+        } else {
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+          const sep = isIOS ? "&" : "?";
+          const smsUrl = "sms:" + SMS_NUMBER + sep + "body=" + encodeURIComponent(msg);
+          document.getElementById("statusNote").textContent = "SMS অ্যাপ খোলা হয়েছে (টেক্সট কপিও রাখা আছে)।";
+          window.location.href = smsUrl;
+        }
+
+        overlay.classList.remove("show");
+        isRedirecting = false;
+        setButtonsDisabled(false);
+      }, REDIRECT_DELAY_MS);
+    }
+  </script>
+</body>
+</html>
